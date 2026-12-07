@@ -1,0 +1,22 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: recyclarr
+spec:
+  groups:
+    - name: recyclarr.rules
+      rules:
+        - alert: RecyclarrScheduledSyncUnsuccessful
+          # A status series starts at 1, so increase alone misses its first result.
+          expr: |
+            increase(recyclarr_sync_job_duration_seconds_count{namespace="downloads",recyclarr_sync_job_trigger="scheduled",recyclarr_sync_job_status=~"failed|partial"}[24h]) > 0
+            or (
+              recyclarr_sync_job_duration_seconds_count{namespace="downloads",recyclarr_sync_job_trigger="scheduled",recyclarr_sync_job_status=~"failed|partial"} > 0
+              unless recyclarr_sync_job_duration_seconds_count{namespace="downloads",recyclarr_sync_job_trigger="scheduled",recyclarr_sync_job_status=~"failed|partial"} offset 24h
+            )
+          labels:
+            severity: warning
+          annotations:
+            summary: Recyclarr scheduled sync finished with status {{ $labels.recyclarr_sync_job_status }}

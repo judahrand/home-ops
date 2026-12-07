@@ -23,6 +23,33 @@ spec:
             envFrom:
               - secretRef:
                   name: recyclarr-secret
+            ports:
+              - name: management
+                containerPort: 7983
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /livez
+                    port: management
+                  periodSeconds: 10
+                  failureThreshold: 30
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /livez
+                    port: management
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: management
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true

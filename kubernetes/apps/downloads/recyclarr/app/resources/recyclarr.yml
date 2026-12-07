@@ -5,6 +5,9 @@ sonarr:
     base_url: http://sonarr.downloads.svc.cluster.local
     api_key: !env_var SONARR_API_KEY
 
+    media_management:
+      propers_and_repacks: do_not_prefer
+
     quality_definition:
       type: series
 
@@ -54,6 +57,9 @@ radarr:
   movies:
     base_url: http://radarr.downloads.svc.cluster.local
     api_key: !env_var RADARR_API_KEY
+
+    media_management:
+      propers_and_repacks: do_not_prefer
 
     quality_definition:
       type: sqp-uhd
