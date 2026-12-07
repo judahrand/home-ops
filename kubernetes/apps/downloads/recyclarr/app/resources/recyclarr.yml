@@ -1,5 +1,5 @@
 ---
-# yaml-language-server: $schema=https://schemas.recyclarr.dev/v8/config-schema.json
+# yaml-language-server: $schema=https://schemas.recyclarr.dev/v9/config-schema.json
 sonarr:
   series:
     base_url: http://sonarr.downloads.svc.cluster.local
@@ -21,7 +21,7 @@ sonarr:
         - trash_id: 158188097a58d7687dee647e04af0da3 # [Optional] Golden Rule HD
           assign_scores_to:
             - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
-          # Allow x265 HD and x265 (no HDR/DV) releases.
+          # Penalize non-2160p HEVC without HDR or Dolby Vision.
           exclude:
             - 47435ece6b99a0b477caf360e79ba0bb # x265 (HD)
           select:
@@ -29,7 +29,7 @@ sonarr:
         - trash_id: e3f37512790f00d0e89e54fe5e790d1c # [Optional] Golden Rule UHD
           assign_scores_to:
             - trash_id: d1498e7d189fbe6c7110ceaabb7473e6 # WEB-2160p
-          # Allow x265 HD and x265 (no HDR/DV) releases.
+          # Penalize all non-2160p HEVC, including HD fallback releases.
           exclude:
             - 9b64dff695c2115facf1b6ea59c9bd07 # x265 (no HDR/DV)
           select:
@@ -73,7 +73,6 @@ radarr:
             - trash_id: 5128baeb2b081b72126bc8482b2a86a0 # SQP-1 (2160p)
             - trash_id: c3933358ba2356bafc41524f81471069 # SQP-2
           select:
-            - ae9b7c9ebde1f3bd336a8cbd1ec4c5e5 # No-RlsGroup
             - 7357cf5161efbf8c4d5d0c30b4815ee2 # Obfuscated
             - 5c44f52a8714fdd79bb4d98e2673be1f # Retags
             - f537cf427b64c38c8e36298f657e4828 # Scene
