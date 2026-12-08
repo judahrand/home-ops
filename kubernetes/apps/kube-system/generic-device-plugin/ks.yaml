@@ -11,6 +11,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: generic-device-plugin
-    namespace: flux-system
   wait: false
   interval: 1h

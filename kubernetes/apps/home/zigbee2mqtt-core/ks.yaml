@@ -16,7 +16,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: zigbee2mqtt-core
-    namespace: flux-system
   wait: false
   interval: 1h
   postBuild:

@@ -20,5 +20,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: ceph-csi-drivers
-    namespace: flux-system
   wait: false

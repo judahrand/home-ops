@@ -16,6 +16,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: cluster
-    namespace: flux-system
   wait: true
   interval: 1h

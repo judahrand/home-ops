@@ -16,6 +16,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: atuin
-    namespace: flux-system
   targetNamespace: selfhosted
   wait: false

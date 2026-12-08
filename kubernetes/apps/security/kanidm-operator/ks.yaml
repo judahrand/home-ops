@@ -16,7 +16,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: kanidm-operator
-    namespace: flux-system
   targetNamespace: security
   wait: true
 ---
@@ -49,7 +48,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: kanidm-operator
-    namespace: flux-system
   targetNamespace: security
   wait: false
 ---
@@ -70,6 +68,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: kanidm-operator
-    namespace: flux-system
   targetNamespace: security
   wait: true

@@ -17,7 +17,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: karakeep
-    namespace: flux-system
   wait: false
   postBuild:
     substitute:

@@ -12,5 +12,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: obico-ml-api
-    namespace: flux-system
   wait: false

@@ -32,7 +32,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: mikrotik-manager
-    namespace: flux-system
   interval: 1h
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -69,7 +68,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: mikrotik-manager
-    namespace: flux-system
   interval: 1h
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -91,7 +89,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: mikrotik-manager
-    namespace: flux-system
   interval: 1h
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -132,5 +129,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: mikrotik-manager
-    namespace: flux-system
   interval: 1h

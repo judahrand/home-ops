@@ -3,7 +3,7 @@
 review:
   approve: true
 tools:
-  aqua:home-operations/flate: v0.6.5
+  aqua:home-operations/flate: v0.8.2
 skills:
   scope:
     reviewing-pull-requests:

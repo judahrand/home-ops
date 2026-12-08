@@ -11,6 +11,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: truenas-backup
-    namespace: flux-system
   wait: true
   interval: 1h

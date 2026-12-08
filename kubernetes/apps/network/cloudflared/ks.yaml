@@ -12,7 +12,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: cloudflared
-    namespace: flux-system
   wait: false
   dependsOn:
     - name: cloudflare-dns

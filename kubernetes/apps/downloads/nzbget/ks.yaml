@@ -21,6 +21,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: nzbget
-    namespace: flux-system
   targetNamespace: downloads
   wait: false

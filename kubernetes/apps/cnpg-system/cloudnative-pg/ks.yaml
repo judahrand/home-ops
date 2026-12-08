@@ -16,6 +16,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: cloudnative-pg
-    namespace: flux-system
   targetNamespace: cnpg-system
   wait: false

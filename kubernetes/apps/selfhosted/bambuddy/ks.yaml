@@ -23,7 +23,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: bambuddy
-    namespace: flux-system
   wait: false
   postBuild:
     substitute:

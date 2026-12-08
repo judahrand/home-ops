@@ -11,6 +11,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: technitium-dns
-    namespace: flux-system
   targetNamespace: network
   wait: false

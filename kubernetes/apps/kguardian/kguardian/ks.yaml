@@ -25,7 +25,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: kguardian
-    namespace: flux-system
   targetNamespace: kguardian
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
@@ -48,6 +47,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: kguardian
-    namespace: flux-system
   targetNamespace: kguardian
   wait: false

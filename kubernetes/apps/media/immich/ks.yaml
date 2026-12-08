@@ -16,7 +16,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: immich
-    namespace: flux-system
   wait: false
   interval: 1h
   postBuild:
@@ -37,7 +36,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: immich
-    namespace: flux-system
   wait: false
   interval: 1h
   postBuild:
@@ -59,7 +57,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: immich
-    namespace: flux-system
   wait: false
   interval: 1h
   postBuild:

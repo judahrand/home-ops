@@ -15,7 +15,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: omada-controller
-    namespace: flux-system
   wait: false
   postBuild:
     substitute:

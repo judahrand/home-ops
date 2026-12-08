@@ -11,6 +11,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: ocharted
-    namespace: flux-system
   targetNamespace: kube-system
   wait: false

@@ -15,7 +15,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: qbittorrent
-    namespace: flux-system
   wait: true
   dependsOn:
     - name: multus-networks

@@ -17,7 +17,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: matterbridge-camera
-    namespace: flux-system
   wait: false
   interval: 1h
   postBuild:

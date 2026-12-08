@@ -17,6 +17,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: sonarr
-    namespace: flux-system
   targetNamespace: downloads
   wait: false

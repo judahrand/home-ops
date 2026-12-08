@@ -18,7 +18,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: jellyfin
-    namespace: flux-system
   wait: true
   postBuild:
     substitute:

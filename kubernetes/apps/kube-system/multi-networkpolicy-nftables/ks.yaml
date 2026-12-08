@@ -16,5 +16,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: multi-networkpolicy-nftables
-    namespace: flux-system
   targetNamespace: kube-system

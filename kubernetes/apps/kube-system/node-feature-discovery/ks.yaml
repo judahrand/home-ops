@@ -11,7 +11,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: node-feature-discovery
-    namespace: flux-system
   wait: true
   interval: 1h
 ---
@@ -30,6 +29,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: node-feature-discovery
-    namespace: flux-system
   wait: true
   interval: 1h

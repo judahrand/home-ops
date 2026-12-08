@@ -16,7 +16,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: kyoo
-    namespace: flux-system
   wait: false # no flux ks dependents
   interval: 1h
   postBuild:
