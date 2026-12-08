@@ -30,7 +30,7 @@ spec:
     extensions:
       - name: postgis
         image:
-          reference: ghcr.io/cloudnative-pg/postgis-extension:3.6.4-18-bookworm@sha256:a5f313bfec1e44006d480ac2275db6ec4ddfe5ca2010bbcedeb769ceeb96ee0d
+          reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-18-bookworm@sha256:4aab0b6d302227d936aa5921851e817d67da439d7c63f28efceda35620b440c6
         ld_library_path:
           - system
     parameters:
