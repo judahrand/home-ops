@@ -41,9 +41,10 @@ spec:
       number: 1
       dataDurability: preferred
 
-  # kritika wants three roles: `kritika` owns the database and runs migrations,
-  # `kritika_app` is the row-level-security application role (must not own the
-  # tables), `kritika_runner` is what review Jobs get.
+  # `kritika` owns the database and runs migrations. `kritika_app` uses row-level
+  # security and must not own the tables. The legacy runner role and Secret
+  # support a downgrade to a chart that passes a database URI to runner Jobs.
+  # Such a downgrade also requires the old Helm values and a compatible schema.
   managed:
     roles:
       - name: kritika
