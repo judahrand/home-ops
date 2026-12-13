@@ -83,7 +83,7 @@
     // Grouping rules
     {
       // The backend tag is the YAML anchor used by both images.
-      description: "Track MikroTik Manager updates through the shared release tag",
+      description: "Skip MikroTik nginx updates because the backend tag moves both images",
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/2gt-media-group-llc/mikrotik-manager-nginx"],
       matchFileNames: ["kubernetes/apps/mikrotik-manager/mikrotik-manager/app/helmrelease.yaml"],
