@@ -82,6 +82,35 @@
     },
     // Grouping rules
     {
+      // The backend tag is the YAML anchor used by both images.
+      description: "Skip MikroTik nginx updates because the backend tag moves both images",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/2gt-media-group-llc/mikrotik-manager-nginx"],
+      matchFileNames: ["kubernetes/apps/mikrotik-manager/mikrotik-manager/app/helmrelease.yaml"],
+      enabled: false,
+    },
+    {
+      description: "Barman Cloud plugin release images",
+      matchDatasources: ["docker"],
+      matchPackageNames: [
+        "ghcr.io/cloudnative-pg/plugin-barman-cloud",
+        "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar",
+      ],
+      matchUpdateTypes: ["major", "minor", "patch"],
+      groupName: "Barman Cloud plugin images",
+      minimumGroupSize: 2,
+    },
+    {
+      description: "VictoriaLogs server and collector chart patches",
+      matchDatasources: ["docker"],
+      matchPackageNames: [
+        "ghcr.io/victoriametrics/helm-charts/victoria-logs-single",
+        "ghcr.io/victoriametrics/helm-charts/victoria-logs-collector",
+      ],
+      matchUpdateTypes: ["patch"],
+      groupName: "VictoriaLogs chart patches",
+    },
+    {
       description: "Actions Runner Controller Group",
       groupName: "actions-runner-controller",
       matchDatasources: ["docker"],
@@ -117,6 +146,7 @@
         commitMessageTopic: "{{{groupName}}} group",
       },
       minimumGroupSize: 5,
+      separateMinorPatch: true,
     },
     {
       // Scheduled tools stay out: a grouped branch takes its schedule from
