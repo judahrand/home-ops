@@ -22,9 +22,22 @@ application tree and select the HelmRelease by namespace:
 flate build hr <name> -n <namespace> --path kubernetes/apps --no-progress
 ```
 
+If flate cannot discover an ExternalArtifact-backed release from the
+namespace, read the owning Flux Kustomization's `spec.path` and render
+that directory directly. For example:
+
+```sh
+flate build hr omada-controller --path kubernetes/apps/selfhosted/omada-controller/app --no-progress
+```
+
+A direct build can omit the owning Flux Kustomization's substitutions
+and components. If `flate diff hr --base` also fails to find the release,
+run the same direct build in separate base and head checkouts and
+compare the output. Record any missing Flux inputs in the review.
+
 When the output is large, limit it with `--only-kinds <kind>`. Read the
-errors and name the affected HelmRelease and input. An error introduced by the update
-in the target release is a finding. A source-fetch failure or an error
+errors and name the affected HelmRelease and input. An error introduced
+by the update in the target release is a finding. A source-fetch failure or an error
 already present on the base leaves a verification gap.
 
 A render approximates what Flux applies. It omits Secrets and CRDs, can
