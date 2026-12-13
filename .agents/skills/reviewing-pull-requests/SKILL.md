@@ -1,38 +1,26 @@
 ---
 name: reviewing-pull-requests
-description: Review pull requests in this Flux repository, including Renovate updates. Covers dependency history, chart rendering, affected Kubernetes resources, and evidence for checked lines.
+description: Use when reviewing a pull request or Renovate update in this Flux repository, or checking what a change under kubernetes/ affects. Covers finding a dependency's upstream, breaking changes, Renovate's rules here, searching what depends on a change, and what a check proves. Use references/registry.md to inspect images and OCI charts, and references/rendering.md to render and diff HelmReleases.
 ---
 
-# Review a pull request
+# Reviewing pull requests in home-ops
 
-Judge whether the change is safe to merge. For every PR, read the diff and
-description, identify the affected resources and their users under
-`kubernetes/`, and explain what the available evidence does and does not
-verify. For a Renovate PR, also check what changed upstream between the old
-and new versions. GitHub is read with `gh`; a project's own changelog or
-documentation site with `curl`.
+Flux reconciles `kubernetes/` from `main`: a merge rolls out within
+minutes. Secrets are ExternalSecrets from 1Password: judge key names and
+mappings from the manifests.
 
-## Kritika runner tools
-
-In Kritika, use `fetch_repo` to inspect a public upstream at the exact
-release refs, compare two refs, or list tags. Use `fetch_oci` to inspect
-an image or chart artifact's digest, platforms, config, labels and
-annotations, or list its tags. These tools are available in the runner;
-in another review environment, use its available registry and source
-tools. Registry metadata identifies the artifact and its source; it does
-not establish that the upgrade is compatible or render the chart.
-
-The runner image supplies `gh`, `curl`, `jq`, `grep` and `find`. This
-repository adds flate through `tools` in `.kritika.yaml`; the development
-tools in `.mise/config.toml` are not the runner's tool declaration. No
-shell is available: run each command separately, without pipes, redirects
-or command substitution. Read a fetched tree with `read_file` and search
-it with the available search tool. When output is truncated and Kritika names a saved file,
-search or read that file instead of repeating the full command. If a
-fetch or tool install fails, report the verification gap; do not treat
-the failure as evidence that the dependency breaks.
+Use the sections that fit the pull request. Record what each check proves.
+Use the Kritika section for reviews run by the bot.
 
 ## A Renovate update
+
+Judge whether the update is safe to merge: what changed upstream between
+the old and new versions, and whether anything in this repository depends
+on it. GitHub is read with `gh`; a project's own changelog or
+documentation site with `curl`. Use [the registry reference](references/registry.md)
+for image and chart metadata.
+
+### The update
 
 Take from the title, body, labels and diff: the package and its datasource
 (container image, Helm chart as an `OCIRepository`, GitHub Action, mise
@@ -45,17 +33,21 @@ excerpts. Read it first. Go upstream when it is missing, truncated or
 ambiguous, and always for a major update or a jump over several versions:
 read every intermediate release, breaking changes land in the middle.
 
-## Finding the upstream
+### Finding the upstream
 
 - An image at `<registry>/<owner>/<repo>` usually comes from `<owner>/<repo>`
   on GitHub; otherwise the body or the image's
-  `org.opencontainers.image.source` annotation names the source. In
-  Kritika, inspect it with `fetch_oci`; include the revision label when
-  mapping a digest-only rebuild to upstream changes.
-- A chart's source is the app's `OCIRepository` (`ocirepository.yaml`): its
-  `url` is the registry path and `ref.tag` the version. A path under an
+  `org.opencontainers.image.source` label names the source. Read it as
+  [the registry reference](references/registry.md) describes.
+- For pinned images, read the config at the old and new digests. The
+  version and revision labels identify what each image was built from.
+- A chart's source is the `OCIRepository` referenced by the HelmRelease's
+  `spec.chartRef`. Read `spec.url` and `spec.ref.tag` from the source. For
+  an inline `spec.chart.kind: OCIRepository`, read those fields from
+  `spec.chart.spec`. A path under an
   owner (`oci://<registry>/<owner>/...`) is that owner's chart on GitHub,
-  where `Chart.yaml`'s `sources` or `home` confirms the repository. A path
+  where `Chart.yaml`'s `sources` or `home` confirms the repository.
+  The OCI config at the chart tag carries the same metadata. A path
   under `ghcr.io/home-operations/charts-mirror/<chart>` is a mirror of a
   chart whose project publishes none in OCI form:
   `apps/<chart>/metadata.yaml` in `home-operations/charts-mirror` names the
@@ -67,13 +59,14 @@ read every intermediate release, breaking changes land in the middle.
   the chart name (`<chart>-1.2.3`, not `v1.2.3`). When a release is not
   found, list releases and look for the chart name.
 - A digest-only update moved no version: say whether the tag was rebuilt
-  (a security rebuild or a `latest`-style pin).
+  (a security rebuild or a `latest`-style pin), and from what: compare the
+  old and new digests' `created` and `revision`.
 - A release note that says "see #2785" is read with `gh issue view` or
   `gh pr view`, and an issue is taken to the merged PR that closed it
   (`gh pr list -R <repo> --search "#<n>" --state merged`): the PR says what
   changed and in what scope, where the issue and the note may not.
 
-## What breaks
+### What breaks
 
 Flag in each release: `BREAKING CHANGE`, `⚠` or `!:` markers; removed or
 renamed Helm values, CRD fields, environment variables and flags; a
@@ -98,47 +91,29 @@ default, such as the image of a workload its operator manages, is the
 default in the chart's `values.yaml` at the new tag unless the
 HelmRelease values pin it.
 
-## Rendering a chart update
+For an update under `kubernetes/`, render it and search what depends on it
+as [a change under `kubernetes/`](#a-change-under-kubernetes) describes. A
+breaking change that touches nothing here is not a finding: one sentence in
+the take, with the search that came up empty, is enough.
 
-For a chart bump, render the HelmRelease with the new chart and this
-repository's values, from the repository root, with the namespace's
-directory as the path:
+### Renovate's rules
 
-```
-flate build hr <name> --path kubernetes/apps/<namespace> --no-progress
-```
+`.renovaterc.json5` is the source for how Renovate treats this update:
+its `automerge` rules say whether the PR merges on its own, in which case
+the review is the last look before the merge; its `groupName` rules say
+which PRs move several packages at once, each of which the review
+covers; its labels and the shared preset's `!` on a major update should
+agree with the title. Renovate runs through the hosted Mend app as
+`renovate[bot]`. Auto-merges use PRs and wait for required checks. Branches
+rebase on conflicts, so being behind `main` alone is expected. Read the
+package rules for release-age exceptions and schedules.
 
-A HelmRelease whose Kustomization depends on one in another namespace is
-reported as blocked there; render it from the whole tree instead, which
-takes several times the memory:
+## A change under `kubernetes/`
 
-```
-flate build hr <name> -n <namespace> --path kubernetes/apps --no-progress
-```
+When a chart version or a HelmRelease's values change, render the
+HelmRelease as [the rendering reference](references/rendering.md) describes.
 
-flate reports every failure in the namespace, not only the requested
-HelmRelease's, and exits nonzero for any of them. A failure is a finding
-on the changed line only when it belongs to the HelmRelease under review
-and the update caused it: a value the new chart's schema rejects, a
-template that errors on this repository's values. A failure of another
-HelmRelease, or a source that could not be fetched, says nothing about the
-update.
-
-A render that succeeds is an offline approximation of what the cluster
-applies: CRDs and Secrets are left out, patches Flux applies from a parent
-Kustomization are not, and templates that branch on Kubernetes
-capabilities see flate's bundled version, not the cluster's. Within that,
-take the label values, resource names and ports the exposure search
-depends on from the render rather than from a reading of the template,
-and narrow it with `--show-only <template path>` when the whole output is
-too long. Compare with a render from the base revision when available;
-otherwise read the old chart's values and templates at its exact release
-ref and check the names this repository already refers to. A successful
-head render alone does not prove that a default changed. A GitHub compare
-that diverges from the old release may include unrelated history; confirm
-the value at both release refs before reporting a change.
-
-## Exposure here
+### Exposure here
 
 The question is not whether this repository sets the old thing but whether
 anything here depends on it. Search `kubernetes/` for:
@@ -166,25 +141,12 @@ PR's diff or from the chart's template at the new tag, read raw with
 Without that, make it a check to do after the merge rather than an edit; a
 wrong edit that gets applied is worse than none.
 
-A finding anchors to the changed line in the diff; name the dependent file
-and line in its explanation. A breaking change that touches nothing here
-is not a finding: one sentence in the take, with the search that came up
-empty, is enough.
+Anchor each finding to a changed line and name the dependent file and
+line. If the upstream change has no consumers here, report the scope of
+the search and its result in the summary.
 
-## The account
+## What a check proves
 
-The summary's checked lines and the sources it lists are what a second
-reader judges the review by. That reader has the description and the diff
-but no tools: it never sees the commands the review ran or what they
-printed.
-
-- Give every entry under the release notes' breaking changes and upgrade
-  notes, and every step the upgrade guide names, a checked line of its
-  own, including one that touches nothing here: name the entry, then why
-  it does not apply or what it changes.
-- Put the evidence in the line: the value found and the file it came
-  from, or the source that says so. "`auth.enabled: true` already set in
-  the HelmRelease values" carries its proof; "auth checked" does not.
 - Write an inference out, and only one the evidence carries. A render of
   the new chart that succeeded proves the tag exists and the values fit
   its schema. A default the release changes to a value this repository
@@ -193,23 +155,31 @@ printed.
 - A version requirement is checked against the version this repository
   targets, read from where it pins it. A target in git is not proof that
   a rollout reached every node: say that the line rests on the target.
-- What the repository cannot show is not a check. Say in the take what
-  could not be verified and what to look at after the merge, and keep it
-  out of the checked lines.
+- Put the evidence in the claim: the value found and the file it came
+  from, or the source that says so. "`auth.enabled: true` already set in
+  the HelmRelease values" carries its proof; "auth checked" does not.
+- What the repository cannot show is not a check: say what could not be
+  verified and what to look at after the merge.
 
-## This repository
+## In Kritika
 
-- Flux reconciles `kubernetes/` from `main`: a merge rolls out within
-  minutes.
-- `.renovaterc.json5` is the source for how Renovate treats this update:
-  its `automerge` rules say whether the PR merges on its own, in which case
-  the review is the last look before the merge; its `groupName` rules say
-  which PRs move several packages at once, each of which the review
-  covers; its labels and the shared preset's `!` on a major update should
-  agree with the title, and drift between them is worth a note.
-- Renovate runs through the hosted Mend app as `renovate[bot]`. All
-  configured auto-merges use PRs and respect required checks; branches
-  rebase only on conflicts, so a PR behind `main` is not itself a fault.
-  Read the current package rules for release-age exceptions and schedules.
-- Secrets are ExternalSecrets from 1Password: judge key names and mappings
-  from the manifests.
+Kritika's confidence scorer sees the PR description, diff, and the review's
+checked lines and sources. Put the evidence from each tool call in the
+review, and keep the summary focused on what changes and what needs a
+maintainer's attention.
+
+- For an update, give every entry under the release notes' breaking
+  changes and upgrade notes, and every step the upgrade guide names, a
+  checked line of its own, including one that touches nothing here: name
+  the entry, then why it does not apply or what it changes.
+
+Kritika runs commands without a shell. Run commands separately, without
+pipes, redirects, or command substitution. Its runner provides `gh`,
+`curl`, `jq`, `grep` and `find`. This repo installs `flate` through
+`.kritika.yaml` and uses the native `fetch_repo` and `fetch_oci` tools
+for upstream source and registries. Fetch public source at the exact
+release ref, or compare two refs directly. Read a fetched tree with
+`read_file` and search it with the available search tool. If output is
+truncated and the runner names a saved file, read or search the file.
+Use the head-only render when the checkout lacks Git history. If a
+fetch or tool install fails, report what the review could not verify.
