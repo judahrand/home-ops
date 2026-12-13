@@ -42,8 +42,9 @@ spec:
       dataDurability: preferred
 
   # `kritika` owns the database and runs migrations. `kritika_app` uses row-level
-  # security and must not own the tables. Keep the legacy runner role available
-  # for recovery to a backup taken before the gateway-based runner upgrade.
+  # security and must not own the tables. The legacy runner role and Secret
+  # support a downgrade to a chart that passes a database URI to runner Jobs.
+  # Such a downgrade also requires the old Helm values and a compatible schema.
   managed:
     roles:
       - name: kritika
