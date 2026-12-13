@@ -41,9 +41,9 @@ spec:
       number: 1
       dataDurability: preferred
 
-  # kritika wants three roles: `kritika` owns the database and runs migrations,
-  # `kritika_app` is the row-level-security application role (must not own the
-  # tables), `kritika_runner` is what review Jobs get.
+  # `kritika` owns the database and runs migrations. `kritika_app` uses row-level
+  # security and must not own the tables. Keep the legacy runner role available
+  # for recovery to a backup taken before the gateway-based runner upgrade.
   managed:
     roles:
       - name: kritika
