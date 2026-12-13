@@ -1,8 +1,10 @@
 # Inspecting images and OCI charts
 
 In Kritika, use `fetch_oci` to resolve a tag, list tags, or inspect the
-digest, platform, config, labels and annotations. Outside Kritika,
-`crane` gives the equivalent registry data when available.
+digest, platform, config, labels and annotations. Outside Kritika, the following commands require a separately installed
+`crane`. This repository does not install it. If it is unavailable, use
+an available registry client or release metadata and record which artifact
+properties you could not verify.
 
 - `crane ls <registry>/<repo>` lists tags. Tags named after a SHA are
   often signatures or attestations. Compare release tags or pinned digests.

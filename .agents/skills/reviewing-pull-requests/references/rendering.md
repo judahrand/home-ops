@@ -1,44 +1,36 @@
 # Rendering a HelmRelease with flate
 
-Run from the repository root. Render the HelmRelease with the values
-and source this repository gives Flux.
+Run from the repository root. Use the owning Flux Kustomization's
+`spec.path`, typically `kubernetes/apps/<namespace>/<app>/app`.
 
-When Git history is available, compare against the base revision:
-
-```sh
-flate diff hr <name> --base origin/main --path kubernetes/apps/<namespace> --no-progress -o diff
-```
-
-For a checkout without history, render the head:
+In a checkout without Git history, build the head at that path:
 
 ```sh
-flate build hr <name> --path kubernetes/apps/<namespace> --no-progress
+flate build hr <name> --path <app-path> --no-progress
 ```
 
-If a cross-namespace Flux dependency blocks the render, use the full
-application tree and select the HelmRelease by namespace:
+If a dependency is missing from the app directory, try the full tree.
 
 ```sh
 flate build hr <name> -n <namespace> --path kubernetes/apps --no-progress
 ```
 
-If flate cannot discover an ExternalArtifact-backed release from the
-namespace, read the owning Flux Kustomization's `spec.path` and render
-that directory directly. For example:
+With Git history, try comparing the rendered resources against the base:
 
 ```sh
-flate build hr omada-controller --path kubernetes/apps/selfhosted/omada-controller/app --no-progress
+flate diff hr <name> -n <namespace> --base origin/main --path kubernetes/apps --no-progress -o diff
 ```
 
-A direct build can omit the owning Flux Kustomization's substitutions
-and components. If `flate diff hr --base` also fails to find the release,
-run the same direct build in separate base and head checkouts and
-compare the output. Record any missing Flux inputs in the review.
+If the Git base diff cannot discover the release, build the app in separate
+base and head checkouts and compare the outputs. A direct build can omit the
+owning Kustomization's components and substitutions. Record any missing
+Flux inputs in the review.
 
-When the output is large, limit it with `--only-kinds <kind>`. Read the
-errors and name the affected HelmRelease and input. An error introduced
-by the update in the target release is a finding. A source-fetch failure or an error
-already present on the base leaves a verification gap.
+Use `--only-kinds <kind>` with `flate build hr` to include specific kinds.
+Use `--skip-kinds <kind>` with `flate diff hr` to exclude kinds. Read the
+errors and name the affected HelmRelease and input. An error introduced by
+the update in the target release is a finding. A source-fetch failure or an
+error already present on the base leaves a verification gap.
 
 A render approximates what Flux applies. It omits Secrets and CRDs, can
 miss patches on a parent Kustomization, and uses flate's bundled

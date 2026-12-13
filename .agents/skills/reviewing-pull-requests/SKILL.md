@@ -44,7 +44,10 @@ read every intermediate release, breaking changes land in the middle.
 - A chart's source is the `OCIRepository` referenced by the HelmRelease's
   `spec.chartRef`. Read `spec.url` and `spec.ref.tag` from the source. For
   an inline `spec.chart.kind: OCIRepository`, read those fields from
-  `spec.chart.spec`. A path under an
+  `spec.chart.spec` on controllers that support the OCIRepository template.
+  For a HelmChart template, follow `spec.chart.spec.sourceRef` and read
+  `spec.chart.spec.chart` and `spec.chart.spec.version` on the HelmRelease.
+  A path under an
   owner (`oci://<registry>/<owner>/...`) is that owner's chart on GitHub,
   where `Chart.yaml`'s `sources` or `home` confirms the repository.
   The OCI config at the chart tag carries the same metadata. A path
