@@ -13,3 +13,7 @@ spec:
   dnsNames:
     - omada.judahrand.net
     - omada-controller.judahrand.net
+  privateKey:
+    algorithm: RSA
+    size: 3072
+    rotationPolicy: Always

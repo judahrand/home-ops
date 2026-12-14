@@ -13,3 +13,7 @@ spec:
   dnsNames:
     - judahrand.net
     - "*.judahrand.net"
+  privateKey:
+    algorithm: ECDSA
+    size: 384
+    rotationPolicy: Always
