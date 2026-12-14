@@ -12,3 +12,7 @@ spec:
   commonName: auth.judahrand.net
   dnsNames:
     - auth.judahrand.net
+  privateKey:
+    algorithm: ECDSA
+    size: 384
+    rotationPolicy: Always
