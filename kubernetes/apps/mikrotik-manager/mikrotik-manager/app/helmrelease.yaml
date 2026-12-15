@@ -34,7 +34,7 @@ spec:
           backend:
             image:
               repository: ghcr.io/2gt-media-group-llc/mikrotik-manager-backend
-              tag: &release "1.1.20"
+              tag: &release "1.1.21"
             env:
               TZ: Europe/London
               NODE_ENV: production
