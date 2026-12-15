@@ -16,10 +16,10 @@ spec:
     deploymentStrategy: Recreate
     workloadAnnotations:
       secret.reloader.stakater.com/reload: &secret mikrotik-manager-valkey-secret
-    dataStorage:
+    persistence:
       enabled: true
-      persistentVolumeClaimName: mikrotik-manager-redis
-    valkeyConfig: |
+      existingClaim: mikrotik-manager-redis
+    extraConfig: |
       appendonly yes
       maxmemory 512mb
       maxmemory-policy noeviction
@@ -30,9 +30,14 @@ spec:
         default:
           permissions: "~* &* +@all"
           passwordKey: password
-    extraValkeySecrets:
-      - name: *secret
+    extraVolumes:
+      - name: valkey-auth-probe
+        secret:
+          secretName: *secret
+    extraVolumeMounts:
+      - name: valkey-auth-probe
         mountPath: /run/secrets/valkey
+        readOnly: true
     readinessProbe:
       enabled: true
       customProbe: &authenticatedProbe
