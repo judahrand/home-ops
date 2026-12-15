@@ -13,6 +13,8 @@ spec:
       namespace: external-secrets
     - name: cloudnative-pg
       namespace: cnpg-system
+    - name: cloudnative-pg-catalog
+      namespace: cnpg-system
     - name: barman-plugin
       namespace: cnpg-system
   path: ./kubernetes/apps/mikrotik-manager/mikrotik-manager/database

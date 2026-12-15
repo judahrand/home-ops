@@ -33,6 +33,9 @@ kind: Kustomization
 metadata:
   name: dawarich-database
 spec:
+  dependsOn:
+    - name: cloudnative-pg-catalog
+      namespace: cnpg-system
   targetNamespace: selfhosted
   components:
     - ../../../../components/cnpg

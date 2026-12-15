@@ -5,6 +5,9 @@ kind: Kustomization
 metadata:
   name: cloudnative-pg-cluster
 spec:
+  dependsOn:
+    - name: cloudnative-pg-catalog
+      namespace: cnpg-system
   targetNamespace: cnpg-system
   components:
     - ../../../../components/cnpg
