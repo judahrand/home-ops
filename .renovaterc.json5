@@ -90,15 +90,26 @@
       enabled: false,
     },
     {
-      description: "Barman Cloud plugin release images",
+      description: "Bambuddy slicer sidecars use bambuddy-<semver> tags",
       matchDatasources: ["docker"],
       matchPackageNames: [
-        "ghcr.io/cloudnative-pg/plugin-barman-cloud",
-        "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar",
+        "ghcr.io/maziggy/bambu-studio-api",
+        "ghcr.io/maziggy/orca-slicer-api",
       ],
-      matchUpdateTypes: ["major", "minor", "patch"],
-      groupName: "Barman Cloud plugin images",
-      minimumGroupSize: 2,
+      versioning: "regex:^bambuddy-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:\\.(?<build>\\d+))?$",
+    },
+    {
+      description: "Bambuddy Group",
+      groupName: "bambuddy",
+      matchDatasources: ["docker"],
+      matchPackageNames: [
+        "ghcr.io/maziggy/bambuddy",
+        "ghcr.io/maziggy/bambu-studio-api",
+        "ghcr.io/maziggy/orca-slicer-api",
+      ],
+      group: {
+        commitMessageTopic: "{{{groupName}}} group",
+      },
     },
     {
       description: "VictoriaLogs server and collector chart patches",
@@ -131,6 +142,18 @@
       minimumGroupSize: 2,
     },
     {
+      description: "Forgejo Runner Group",
+      groupName: "forgejo-runner",
+      matchDatasources: ["docker"],
+      matchPackageNames: [
+        "data.forgejo.org/forgejo/runner",
+        "registry.erwanleboucher.dev/eleboucher/runner-k8s-plugin",
+      ],
+      group: {
+        commitMessageTopic: "{{{groupName}}} group",
+      },
+    },
+    {
       description: "Kubernetes Group",
       groupName: "kubernetes",
       matchDatasources: ["docker"],
@@ -149,11 +172,19 @@
       separateMinorPatch: true,
     },
     {
+      // Mirror home-operations/renovate-presets' mise normalization, which only
+      // matches root .mise.toml / mise.toml and misses .mise/config.toml.
+      description: "Normalize packageName for mise github-releases tools in .mise/config.toml",
+      matchFileNames: [".mise/config.toml"],
+      matchDatasources: ["github-releases", "github-tags"],
+      overridePackageName: "{{#if (lookup (split packageName '/') 1)}}{{packageName}}{{else if (lookup (split packageName ':') 1)}}{{ lookup (split packageName ':') 1 }}/{{ lookup (split packageName ':') 1 }}{{else}}{{packageName}}/{{packageName}}{{/if}}",
+    },
+    {
       // Scheduled tools stay out: a grouped branch takes its schedule from
       // whichever update sorts first
       description: "Mise Tools Group",
       matchManagers: ["mise"],
-      matchDepNames: ["!node", "!oxfmt"],
+      matchDepNames: ["!node", "!oxfmt", "!talos"],
       groupName: "mise tools",
       groupSlug: "mise-tools",
     },
@@ -175,6 +206,7 @@
       matchPackageNames: [
         "ghcr.io/siderolabs/installer",
         "siderolabs/talos",
+        "talos",
         "/factory\\.talos\\.dev/",
       ],
       automerge: false,
@@ -182,6 +214,7 @@
         commitMessageTopic: "{{{groupName}}} group",
       },
       minimumGroupSize: 2,
+      separateMinorPatch: true,
     },
     {
       description: "1Password CLI is not resolvable on GitHub, bump manually",
@@ -195,7 +228,22 @@
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
       allowedVersions: "/^18\\./",
     },
+    {
+      description: "Database extension versions omit the Postgres major and OS suffix",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgis-extension"],
+      matchFileNames: ["**/database.yaml"],
+      extractVersion: "^(?<version>\\d+\\.\\d+\\.\\d+)-18-bookworm$",
+    },
     // Scheduling rules
+    {
+      // 1Password publishes the connect chart before mirroring connect-api and
+      // connect-sync tags to ghcr.io; wait so Image Pull does not fail on 404s.
+      description: "Delay 1Password Connect chart updates for ghcr.io image mirroring",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/1password/connect"],
+      minimumReleaseAge: "3 days",
+    },
     {
       description: "High-cadence mise tools monthly",
       matchManagers: ["mise"],

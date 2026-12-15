@@ -16,7 +16,6 @@ spec:
           app:
             image:
               repository: ghcr.io/maziggy/orca-slicer-api
-              # renovate: datasource=docker depName=ghcr.io/maziggy/orca-slicer-api
               tag: bambuddy-1.4.0
             env:
               NODE_ENV: production
