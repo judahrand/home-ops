@@ -172,6 +172,14 @@
       separateMinorPatch: true,
     },
     {
+      // Mirror home-operations/renovate-presets' mise normalization, which only
+      // matches root .mise.toml / mise.toml and misses .mise/config.toml.
+      description: "Normalize packageName for mise github-releases tools in .mise/config.toml",
+      matchFileNames: [".mise/config.toml"],
+      matchDatasources: ["github-releases", "github-tags"],
+      overridePackageName: "{{#if (lookup (split packageName '/') 1)}}{{packageName}}{{else if (lookup (split packageName ':') 1)}}{{ lookup (split packageName ':') 1 }}/{{ lookup (split packageName ':') 1 }}{{else}}{{packageName}}/{{packageName}}{{/if}}",
+    },
+    {
       // Scheduled tools stay out: a grouped branch takes its schedule from
       // whichever update sorts first
       description: "Mise Tools Group",
