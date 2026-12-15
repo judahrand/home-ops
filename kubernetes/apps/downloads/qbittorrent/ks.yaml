@@ -19,6 +19,8 @@ spec:
   dependsOn:
     - name: multus-networks
       namespace: kube-system
+    - name: rook-ceph-cluster
+      namespace: rook-ceph
   postBuild:
     substitute:
       APP: qbittorrent
