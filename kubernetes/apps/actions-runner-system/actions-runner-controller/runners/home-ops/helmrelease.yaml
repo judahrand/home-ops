@@ -46,6 +46,8 @@ spec:
             env:
               - name: ACTIONS_RUNNER_REQUIRE_JOB_CONTAINER
                 value: "false"
+              - name: ACTIONS_RUNNER_HOOK_RWO
+                value: "true"
               - name: NODE
                 valueFrom:
                   fieldRef:
