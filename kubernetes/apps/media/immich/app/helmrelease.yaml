@@ -29,6 +29,7 @@ spec:
       enabled: true
       controllers:
         main:
+          strategy: Recreate
           containers:
             main:
               image:
@@ -100,6 +101,7 @@ spec:
     machine-learning:
       controllers:
         main:
+          strategy: Recreate
           containers:
             main:
               image:
