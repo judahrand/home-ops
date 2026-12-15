@@ -164,7 +164,7 @@
       // whichever update sorts first
       description: "Mise Tools Group",
       matchManagers: ["mise"],
-      matchDepNames: ["!node", "!oxfmt"],
+      matchDepNames: ["!node", "!oxfmt", "!talos"],
       groupName: "mise tools",
       groupSlug: "mise-tools",
     },
@@ -186,6 +186,7 @@
       matchPackageNames: [
         "ghcr.io/siderolabs/installer",
         "siderolabs/talos",
+        "talos",
         "/factory\\.talos\\.dev/",
       ],
       automerge: false,
@@ -193,6 +194,7 @@
         commitMessageTopic: "{{{groupName}}} group",
       },
       minimumGroupSize: 2,
+      separateMinorPatch: true,
     },
     {
       description: "1Password CLI is not resolvable on GitHub, bump manually",
