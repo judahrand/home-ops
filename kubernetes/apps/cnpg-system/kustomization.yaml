@@ -7,6 +7,5 @@ components:
   - ../../components/alerts
 resources:
   - ./namespace.yaml
-  - ./barman-plugin/ks.yaml
   - ./cloudnative-pg/ks.yaml
   - ./cluster/ks.yaml

@@ -28,6 +28,9 @@ kind: Kustomization
 metadata:
   name: immich-database
 spec:
+  dependsOn:
+    - name: cloudnative-pg-catalog
+      namespace: cnpg-system
   targetNamespace: media
   components:
     - ../../../../components/cnpg

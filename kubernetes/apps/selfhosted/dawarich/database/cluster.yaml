@@ -6,7 +6,11 @@ metadata:
   name: dawarich-database
 spec:
   instances: 2
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.6-202609281634-standard-bookworm@sha256:2257decb7de100886c14262e646a6dc10b70057005dbc7cae4b6693282727e2b
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql
+    major: 18
   primaryUpdateStrategy: unsupervised
   primaryUpdateMethod: switchover
   enablePDB: true
@@ -28,10 +32,6 @@ spec:
   postgresql:
     extensions:
       - name: postgis
-        image:
-          reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-18-bookworm@sha256:ed7e7654e89d5c74225f1f8def4a6fe8a577b0c6c1112ee17b1e82281127eb23
-        ld_library_path:
-          - system
     parameters:
       max_connections: "100"
       shared_buffers: 256MB
