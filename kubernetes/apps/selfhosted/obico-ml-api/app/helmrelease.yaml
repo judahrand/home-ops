@@ -16,8 +16,7 @@ spec:
           app:
             image:
               repository: ghcr.io/gabe565/obico/ml-api
-              # renovate: datasource=docker depName=ghcr.io/gabe565/obico/ml-api
-              tag: latest
+              tag: latest@sha256:d96589224bde7cbf3b1be90892e8ec4d3fb7e628eb391ca63ae731f8d9bf4765
             command:
               - gunicorn
             args:
