@@ -95,7 +95,7 @@ spec:
             interval: 3m
             rules:
               - record: code_verb:apiserver_request_total:increase30d
-                expr: last_over_time(code_verb:apiserver_request_total:increase30d_cached[45m])
+                expr: last_over_time(code_verb:apiserver_request_total:increase30d_cached[75m])
               - record: code:apiserver_request_total:increase30d
                 expr: sum by (cluster, code) (code_verb:apiserver_request_total:increase30d{verb=~"LIST|GET"})
                 labels:
@@ -107,7 +107,7 @@ spec:
               - record: cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase1h
                 expr: sum by (cluster, verb, scope, le) (increase(apiserver_request_sli_duration_seconds_bucket[1h]))
               - record: cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d
-                expr: last_over_time(cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d_cached[45m])
+                expr: last_over_time(cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d_cached[75m])
               - record: cluster_verb_scope:apiserver_request_sli_duration_seconds_count:increase1h
                 expr: sum by (cluster, verb, scope) (cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase1h{le="+Inf"})
               - record: cluster_verb_scope:apiserver_request_sli_duration_seconds_count:increase30d
@@ -201,7 +201,6 @@ spec:
                 expr: avg_over_time(code_verb:apiserver_request_total:increase1h[30d]) * 24 * 30
               - record: cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase30d_cached
                 expr: sum by (cluster, verb, scope, le) (avg_over_time(cluster_verb_scope_le:apiserver_request_sli_duration_seconds_bucket:increase1h[30d]) * 24 * 30)
-        spec: null
       dockerhub-rules:
         groups:
           - name: dockerhub
