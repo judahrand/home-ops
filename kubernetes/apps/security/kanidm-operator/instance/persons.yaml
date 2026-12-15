@@ -3,7 +3,7 @@
 apiVersion: kaniop.rs/v1beta1
 kind: KanidmPersonAccount
 metadata:
-  name: ${KANIDM_JUDAHRAND_USERNAME}
+  name: ${KANIDM_JUDAHRAND_USERNAME:-kanidm-person-1}
 spec:
   kanidmRef:
     name: kanidm
@@ -16,7 +16,7 @@ spec:
 apiVersion: kaniop.rs/v1beta1
 kind: KanidmPersonAccount
 metadata:
-  name: ${KANIDM_PARTNER_USERNAME}
+  name: ${KANIDM_PARTNER_USERNAME:-kanidm-person-2}
 spec:
   kanidmRef:
     name: kanidm
