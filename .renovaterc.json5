@@ -208,6 +208,13 @@
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
       allowedVersions: "/^18\\./",
     },
+    {
+      description: "Database extension versions omit the Postgres major and OS suffix",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgis-extension"],
+      matchFileNames: ["**/database.yaml"],
+      extractVersion: "^(?<version>\\d+\\.\\d+\\.\\d+)-18-bookworm$",
+    },
     // Scheduling rules
     {
       description: "High-cadence mise tools monthly",
