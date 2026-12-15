@@ -16,7 +16,6 @@ spec:
           app:
             image:
               repository: ghcr.io/maziggy/bambu-studio-api
-              # renovate: datasource=docker depName=ghcr.io/maziggy/bambu-studio-api
               tag: bambuddy-1.4.0
             env:
               NODE_ENV: production

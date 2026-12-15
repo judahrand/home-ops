@@ -90,6 +90,28 @@
       enabled: false,
     },
     {
+      description: "Bambuddy slicer sidecars use bambuddy-<semver> tags",
+      matchDatasources: ["docker"],
+      matchPackageNames: [
+        "ghcr.io/maziggy/bambu-studio-api",
+        "ghcr.io/maziggy/orca-slicer-api",
+      ],
+      versioning: "regex:^bambuddy-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:\\.(?<build>\\d+))?$",
+    },
+    {
+      description: "Bambuddy Group",
+      groupName: "bambuddy",
+      matchDatasources: ["docker"],
+      matchPackageNames: [
+        "ghcr.io/maziggy/bambuddy",
+        "ghcr.io/maziggy/bambu-studio-api",
+        "ghcr.io/maziggy/orca-slicer-api",
+      ],
+      group: {
+        commitMessageTopic: "{{{groupName}}} group",
+      },
+    },
+    {
       description: "Barman Cloud plugin release images",
       matchDatasources: ["docker"],
       matchPackageNames: [
