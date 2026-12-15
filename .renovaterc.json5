@@ -142,6 +142,18 @@
       minimumGroupSize: 2,
     },
     {
+      description: "Forgejo Runner Group",
+      groupName: "forgejo-runner",
+      matchDatasources: ["docker"],
+      matchPackageNames: [
+        "data.forgejo.org/forgejo/runner",
+        "registry.erwanleboucher.dev/eleboucher/runner-k8s-plugin",
+      ],
+      group: {
+        commitMessageTopic: "{{{groupName}}} group",
+      },
+    },
+    {
       description: "Kubernetes Group",
       groupName: "kubernetes",
       matchDatasources: ["docker"],
