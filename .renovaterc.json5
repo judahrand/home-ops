@@ -229,6 +229,14 @@
     },
     // Scheduling rules
     {
+      // 1Password publishes the connect chart before mirroring connect-api and
+      // connect-sync tags to ghcr.io; wait so Image Pull does not fail on 404s.
+      description: "Delay 1Password Connect chart updates for ghcr.io image mirroring",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/1password/connect"],
+      minimumReleaseAge: "3 days",
+    },
+    {
       description: "High-cadence mise tools monthly",
       matchManagers: ["mise"],
       matchDepNames: ["node", "oxfmt"],
