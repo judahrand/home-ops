@@ -9,9 +9,6 @@ spec:
     kind: OCIRepository
     name: graphite-exporter
   interval: 1h
-  dependsOn:
-    - name: kube-prometheus-stack
-      namespace: o11y
   values:
     controllers:
       graphite-exporter:

@@ -9,9 +9,6 @@ spec:
     kind: OCIRepository
     name: tqm
   interval: 1h
-  dependsOn:
-    - name: qbittorrent
-      namespace: downloads
   values:
     controllers:
       tqm:

@@ -5,6 +5,9 @@ kind: Kustomization
 metadata:
   name: graphite-exporter
 spec:
+  dependsOn:
+    - name: kube-prometheus-stack
+      namespace: o11y
   targetNamespace: o11y
   path: ./kubernetes/apps/o11y/graphite-exporter/app
   prune: true
