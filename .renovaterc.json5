@@ -112,17 +112,6 @@
       },
     },
     {
-      description: "Barman Cloud plugin release images",
-      matchDatasources: ["docker"],
-      matchPackageNames: [
-        "ghcr.io/cloudnative-pg/plugin-barman-cloud",
-        "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar",
-      ],
-      matchUpdateTypes: ["major", "minor", "patch"],
-      groupName: "Barman Cloud plugin images",
-      minimumGroupSize: 2,
-    },
-    {
       description: "VictoriaLogs server and collector chart patches",
       matchDatasources: ["docker"],
       matchPackageNames: [
