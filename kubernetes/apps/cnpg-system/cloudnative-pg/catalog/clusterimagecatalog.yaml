@@ -7,11 +7,11 @@ metadata:
 spec:
   images:
     - major: 18
-      image: ghcr.io/cloudnative-pg/postgresql:18.7-standard-bookworm@sha256:3ae1bbf4c8773c831772b1bb0417d85b2fdb47d8cd7776fbc14db664b14341f7
+      image: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie@sha256:4c7059a6c3e560e40347075e8a929c6a62aa3ca87daa0b7d53129f90212de6d5
       extensions:
         - name: postgis
           image:
-            reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-18-bookworm@sha256:ed7e7654e89d5c74225f1f8def4a6fe8a577b0c6c1112ee17b1e82281127eb23
+            reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-18-trixie@sha256:332826bf3e7c4a25c053989dc3318810d2121b1f69b3c41e9e9dc387c8331ad1
           ld_library_path:
             - system
         - name: vchord
