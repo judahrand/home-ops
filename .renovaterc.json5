@@ -92,10 +92,7 @@
     {
       description: "Bambuddy slicer sidecars use bambuddy-<semver> tags",
       matchDatasources: ["docker"],
-      matchPackageNames: [
-        "ghcr.io/maziggy/bambu-studio-api",
-        "ghcr.io/maziggy/orca-slicer-api",
-      ],
+      matchPackageNames: ["ghcr.io/maziggy/bambu-studio-api", "ghcr.io/maziggy/orca-slicer-api"],
       versioning: "regex:^bambuddy-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:\\.(?<build>\\d+))?$",
     },
     {
@@ -234,7 +231,7 @@
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgis-extension"],
       matchFileNames: ["**/database.yaml"],
-      extractVersion: "^(?<version>\\d+\\.\\d+\\.\\d+)-18-bookworm$",
+      extractVersion: "^(?<version>\\d+\\.\\d+\\.\\d+)-18-trixie$",
     },
     // Scheduling rules
     {
