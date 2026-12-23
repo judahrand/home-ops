@@ -33,7 +33,7 @@ spec:
           app:
             image:
               repository: mbentley/omada-controller
-              tag: 6.3.0.112@sha256:a6e4fef61b4cc5800e59fe478f7b88ebd6712d6ae0ad9f2ef8311e78d0452ce5
+              tag: 6.3.0.112@sha256:ba23396184dd0f0361ab18d0f866cfc293a3774f88af86c82eeb40711de34a21
             env:
               TZ: Europe/London
               # ROOTLESS: "true"
