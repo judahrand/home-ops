@@ -13,7 +13,7 @@ spec:
   extensions:
     - name: postgis
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgis-extension
-      version: "3.7.0"
+      version: "3.7.1"
     - name: postgis_topology
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgis-extension
-      version: "3.7.0"
+      version: "3.7.1"
